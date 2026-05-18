@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+enum Role {
+  user
+  admin
+}
+
+enum TransactionType {
+  income
+  expense
+}
+
+enum ImportStatus {
+  pending
+  processed
+  failed
+}
+
+model User {
+  id             String    @id @default(uuid())
+  name           String?
+  email          String    @unique
+  passwordHash   String
+  role           Role      @default(user)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  accounts       Account[]
+  transactions   Transaction[]
+  budgets        Budget[]
+  goals          Goal[]
+  importBatches  ImportBatch[]
+}
+
+model Account {
+  id           String        @id @default(uuid())
+  user         User          @relation(fields: [userId], references: [id])
+  userId       String
+  name         String
+  bankName     String?
+  accountNumber String?
+  currency     String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  transactions Transaction[]
+}
+
+model Transaction {
+  id            String        @id @default(uuid())
+  account       Account?      @relation(fields: [accountId], references: [id])
+  accountId     String?
+  date          DateTime
+  description   String
+  amount        Float
+  currency      String
+  type          TransactionType
+  category      Category?     @relation(fields: [categoryId], references: [id])
+  categoryId    String?
+  importBatch   ImportBatch?  @relation(fields: [importBatchId], references: [id])
+  importBatchId String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model Category {
+  id         String      @id @default(uuid())
+  user       User?       @relation(fields: [userId], references: [id])
+  userId     String?
+  name       String
+  parent     Category?   @relation("CategoryParent", fields: [parentId], references: [id])
+  parentId   String?
+  children   Category[]  @relation("CategoryParent")
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  transactions Transaction[]
+}
+
+model Budget {
+  id         String    @id @default(uuid())
+  user       User      @relation(fields: [userId], references: [id])
+  userId     String
+  category   Category  @relation(fields: [categoryId], references: [id])
+  categoryId String
+  periodStart DateTime
+  periodEnd   DateTime
+  limit       Float
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Goal {
+  id           String    @id @default(uuid())
+  user         User      @relation(fields: [userId], references: [id])
+  userId       String
+  name         String
+  targetAmount Float
+  targetDate   DateTime
+  currentAmount Float    @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model ImportBatch {
+  id         String     @id @default(uuid())
+  user       User?      @relation(fields: [userId], references: [id])
+  userId     String?
+  fileName   String
+  fileType   String
+  importedAt DateTime?
+  status     ImportStatus @default(pending)
+  createdAt  DateTime   @default(now())
+  transactions Transaction[]
+}
+
+model NotificationRule {
+  id         String   @id @default(uuid())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     String
+  type       String
+  parameters Json
+  channel    String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

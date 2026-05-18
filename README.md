@@ -1,3 +1,5 @@
+[![CI](https://github.com/omolina/personal-finance-app/actions/workflows/ci.yml/badge.svg)](https://github.com/omolina/personal-finance-app/actions/workflows/ci.yml)
+
 # Personal Finance App
 
 Este repositorio contiene el código fuente y la documentación de una aplicación web para la gestión integral de finanzas personales. El objetivo es proporcionar a los usuarios herramientas para importar datos bancarios, gestionar presupuestos y metas, obtener análisis financieros y planificar su futuro económico.
