@@ -16,5 +16,7 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
-      - run: npm ci --prefer-offline --no-audit --no-fund || npm install
-      - run: npm test
+      - name: Install server deps
+        run: npm --prefix apps/server ci --prefer-offline --no-audit --no-fund || npm --prefix apps/server install
+      - name: Run server tests
+        run: npm --prefix apps/server test
