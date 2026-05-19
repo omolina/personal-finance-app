@@ -12,6 +12,40 @@ Este repositorio contiene el código fuente y la documentación de una aplicaci�
 
 ## Instrucciones para comenzar
 
-1. Instalar dependencias (se requiere Node.js y PostgreSQL).
-2. Configurar las variables de entorno.
-3. Ejecutar `npm run dev` en el directorio `apps/web` para iniciar la aplicación.
+1. Instalar dependencias en `apps/web`:
+
+   ```bash
+   cd apps/web
+   npm install
+   ```
+
+2. Levantar PostgreSQL y configurar `DATABASE_URL` en `.env`. El `docker-compose.mfa.yml` incluido usa:
+
+   ```env
+   DATABASE_URL="postgres://postgres:postgres@localhost:5432/personal_finance"
+   ```
+
+3. Generar Prisma, aplicar el esquema y cargar datos demo:
+
+   ```bash
+   npm run prisma:generate
+   npm run prisma:push
+   npm run seed
+   ```
+
+4. Iniciar la aplicación:
+
+   ```bash
+   npm run dev
+   ```
+
+   La app queda disponible en `http://localhost:3000`.
+
+## Funcionalidad implementada
+
+- Registro, inicio de sesión y cierre de sesión con cookie HTTP-only.
+- Modelo Prisma para usuarios, cuentas, categorías, transacciones, presupuestos, metas e importaciones.
+- Dashboard privado con saldo, ingresos, gastos, movimientos recientes, presupuestos con alerta al 80% y metas.
+- Creación manual de movimientos y presupuestos.
+- Importación MVP de extractos pegados como CSV con vista previa editable en texto.
+- Seed demo con usuario `demo@example.com` y contraseña `password123`.
