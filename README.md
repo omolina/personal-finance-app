@@ -12,17 +12,16 @@ Este repositorio contiene el código fuente y la documentación de una aplicaci�
 
 ## Instrucciones para comenzar
 
-1. Instalar dependencias en `apps/web`:
+1. Instalar dependencias desde la raiz:
 
    ```bash
-   cd apps/web
    npm install
    ```
 
-2. Levantar PostgreSQL y configurar `DATABASE_URL` en `.env`. El `docker-compose.mfa.yml` incluido usa:
+2. Levantar `postgres-local` y configurar `DATABASE_URL` en `.env`. El compose local compartido usa:
 
    ```env
-   DATABASE_URL="postgres://postgres:postgres@localhost:5432/personal_finance"
+   DATABASE_URL="postgres://appuser:apppassword@localhost:5432/appdb"
    ```
 
 3. Generar Prisma, aplicar el esquema y cargar datos demo:

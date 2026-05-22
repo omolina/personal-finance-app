@@ -1,0 +1,21 @@
+{
+  "name": "personal-finance-app",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace personal-finance-web",
+    "dev": "npm run dev --workspace personal-finance-web",
+    "prisma:generate": "prisma generate --schema prisma/schema.prisma",
+    "prisma:push": "prisma db push --schema prisma/schema.prisma",
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "4.15.0"
+  },
+  "devDependencies": {
+    "prisma": "4.15.0"
+  }
+}

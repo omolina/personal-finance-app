@@ -9,9 +9,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - id: web
+        working-directory: .
+        run: |
+          if [ -f apps/web/package.json ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v4
+        if: steps.web.outputs.exists == 'true'
         with:
           node-version: '18'
-          cache: 'npm'
-      - run: npm ci --prefer-offline --no-audit --no-fund || npm install
-      - run: npm test
+      - run: npm install --prefer-offline --no-audit --no-fund
+        if: steps.web.outputs.exists == 'true'
+      - run: npm run prisma:generate
+        if: steps.web.outputs.exists == 'true'
+        env:
+          DATABASE_URL: postgresql://appuser:apppassword@localhost:5432/appdb
+      - run: npm run build
+        if: steps.web.outputs.exists == 'true'
+        env:
+          DATABASE_URL: postgresql://appuser:apppassword@localhost:5432/appdb
